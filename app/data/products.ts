@@ -39,6 +39,11 @@ const products: Product[] = [
     id: 7,
     name: "Gomay Ganesh Murti",
     image: "/gomay.png",
+  },
+  {
+    id: 8,
+    name: "Shatdhaut Ghrit Moisturizing Cream",
+    image: "/vrushbha.png",
   }
 ];
 
