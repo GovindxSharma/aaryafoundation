@@ -6,7 +6,6 @@ export default function Products() {
   return (
     <section className="py-16 bg-gradient-to-b from-white to-green-50/40">
       <div className="container mx-auto px-4">
-
         {/* Page Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold">
@@ -15,7 +14,8 @@ export default function Products() {
 
           <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
             Pure, organic and cow-based products prepared with love and care.
-            Every purchase directly supports cow welfare and gaushala activities.
+            Every purchase directly supports cow welfare and gaushala
+            activities.
           </p>
         </div>
 
@@ -47,16 +47,22 @@ export default function Products() {
                   Available at Aarya Foundation
                 </p>
 
-                <button className="mt-5 bg-green-900 text-white px-6 py-2.5 rounded-xl hover:bg-green-800 transition font-medium">
+                <a
+                  href={`https://wa.me/918618457301?text=${encodeURIComponent(
+                    `Namaste, I want to enquire about ${p.name}. Please share details.`,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block bg-green-900 text-white px-6 py-2.5 rounded-xl hover:bg-green-800 transition font-medium"
+                >
                   Enquire Now
-                </button>
+                </a>
               </div>
             </div>
           ))}
         </div>
 
-        <Outlet/>
-
+        <Outlet />
       </div>
     </section>
   );

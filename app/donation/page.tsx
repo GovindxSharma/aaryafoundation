@@ -128,18 +128,20 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         </div>
 
         {/* PAYMENT DETAILS */}
+        {/* PAYMENT DETAILS */}
         <div className="mt-10 bg-white p-8 rounded-lg shadow">
           <h2 className="text-2xl font-bold mb-6 text-center">
             Payment Options
           </h2>
 
-          <div className="flex justify-center">
-            <div className="border p-6 rounded-lg w-full md:w-2/3 lg:w-1/2">
+          <div className="grid md:grid-cols-2 gap-6 items-start">
+            {/* BANK TRANSFER */}
+            <div className="border p-6 rounded-lg flex flex-col h-full">
               <h3 className="font-semibold text-lg mb-4 text-center">
                 Bank Transfer
               </h3>
 
-              <div className="space-y-2 text-gray-700">
+              <div className="space-y-2 text-gray-700 flex-1">
                 <p>
                   <b>Account Name:</b> AARYA FOUNDATION KOLHAPUR
                 </p>
@@ -157,8 +159,29 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                 </p>
               </div>
             </div>
+
+            {/* UPI QR SCANNER */}
+            <div className="border p-6 rounded-lg flex flex-col items-center text-center h-full">
+              <h3 className="font-semibold text-lg mb-4">UPI / QR Scanner</h3>
+
+              <div className="flex-1 flex items-center justify-center">
+                <Image
+                  src="/upi.jpeg"
+                  alt="UPI QR Code"
+                  width={220}
+                  height={220}
+                  className="rounded-lg border"
+                />
+              </div>
+
+              <p className="mt-4 text-sm text-gray-700">
+                इस QR कोड को उसी डिवाइस से स्कैन करें जिससे आप दान करना चाहते
+                हैं।
+              </p>
+            </div>
           </div>
 
+          {/* HELP LINK */}
           <div className="mt-6 text-center">
             <a
               href="https://wa.me/918618457301?text=Namaste%20I%20need%20assistance%20with%20making%20a%20donation.%20Please%20help."

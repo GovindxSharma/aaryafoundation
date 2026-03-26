@@ -6,6 +6,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const team = [
   {
+    name: "Lalit Gundejya",
+    role: "Honorary Support Member",
+    image: "/lalit.jpeg",
+  },
+  {
     name: "Yogesh Hiralal Bhutada",
     role: "Co-founder Atmaya Foundation",
     image: "/adv1.png",
