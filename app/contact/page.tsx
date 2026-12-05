@@ -5,45 +5,38 @@ import { MessageCircle } from "lucide-react";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    setLoading(true);
     setError(null);
-
+    const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const body = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      phone: formData.get("phone"),
-      message: formData.get("message"),
-    };
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        form.reset();
-        setSubmitted(true);
-      } else {
-        setError(data.error || "Unable to send your message. Please try again.");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Network error while sending message. Please try again.");
-    } finally {
-      setLoading(false);
+    if (!name || !email || !phone || !message) {
+      setError("Please fill in all fields.");
+      return;
     }
+
+    const text = [
+      "Namaste Aarya Foundation,",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Message: ${message}`,
+    ].join("\n");
+
+    const url = `https://wa.me/918618457301?text=${encodeURIComponent(text)}`;
+    setWhatsappUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+    form.reset();
+    setSubmitted(true);
   };
 
   return (
@@ -110,12 +103,23 @@ export default function Contact() {
             <h2 className="text-2xl font-bold mb-4">Send Us a Message</h2>
 
             {submitted ? (
-              <div className="p-6 bg-green-50 border border-green-200 rounded text-center">
+              <div className="p-6 bg-green-50 border border-green-200 rounded text-center space-y-3">
                 <h3 className="text-xl font-bold text-green-900">Thank You!</h3>
 
-                <p className="mt-2">
-                  We have received your message and will respond soon.
+                <p className="text-gray-700">
+                  Your message has been prepared for our team on WhatsApp.
                 </p>
+
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block bg-green-900 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-green-800 transition"
+                  >
+                    Open WhatsApp Message
+                  </a>
+                )}
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -157,14 +161,9 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="bg-green-900 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition w-full flex justify-center items-center gap-2 disabled:opacity-70"
+                  className="bg-green-900 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition w-full flex justify-center items-center gap-2"
                 >
-                  {loading && (
-                    <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  )}
-
-                  {loading ? "Sending..." : "Send Query"}
+                  Send Query via WhatsApp
                 </button>
               </form>
             )}

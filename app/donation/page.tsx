@@ -5,7 +5,7 @@ import { useState } from "react";
 
 export default function Donation() {
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [amount, setAmount] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
@@ -13,44 +13,48 @@ export default function Donation() {
 
   const amounts = [101, 251, 501, 1001, 2100];
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 
     if (!file) {
-      setError("Please upload your payment screenshot before submitting.");
+      setError("Please select your payment screenshot before submitting.");
       return;
     }
 
     const form = e.currentTarget;
-    setLoading(true);
-
     const formData = new FormData(form);
-    formData.set("screenshot", file);
 
-    try {
-      const res = await fetch("/api/donation", {
-        method: "POST",
-        body: formData,
-      });
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const donationAmount = String(formData.get("amount") ?? "").trim();
+    const address = String(formData.get("address") ?? "").trim();
 
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        form.reset();
-        setAmount("");
-        setFile(null);
-        setFileName(null);
-        setSubmitted(true);
-      } else {
-        setError(data.error || "Unable to submit donation details. Please try again.");
-      }
-    } catch (err) {
-      console.error(err);
-      setError("Network error while submitting details. Please try again.");
-    } finally {
-      setLoading(false);
+    if (!name || !email || !phone || !donationAmount) {
+      setError("Please fill in all required fields.");
+      return;
     }
+
+    const text = [
+      "Namaste Aarya Foundation, I have made a Gauseva donation:",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Amount: ₹${donationAmount}`,
+      `Address: ${address || "Not provided"}`,
+      `Payment Screenshot: ${file.name} (attaching image in chat)`,
+    ].join("\n");
+
+    const url = `https://wa.me/918618457301?text=${encodeURIComponent(text)}`;
+    setWhatsappUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    form.reset();
+    setAmount("");
+    setFile(null);
+    setFileName(null);
+    setSubmitted(true);
   };
 
   return (
@@ -227,14 +231,26 @@ export default function Donation() {
           </p>
 
           {submitted ? (
-            <div className="text-center p-6 bg-green-50 border border-green-200 rounded">
+            <div className="text-center p-6 bg-green-50 border border-green-200 rounded space-y-3">
               <h3 className="text-xl font-bold text-green-900">
                 Thank You for Your Support!
               </h3>
 
-              <p className="mt-2">
-                We have received your details. Our team will contact you soon.
+              <p className="text-gray-700">
+                Your donation details are ready on WhatsApp—please attach your
+                payment screenshot in the chat so our team can confirm it.
               </p>
+
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-green-900 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-green-800 transition"
+                >
+                  Open WhatsApp & Attach Screenshot
+                </a>
+              )}
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -339,14 +355,9 @@ export default function Donation() {
 
               <button
                 type="submit"
-                disabled={loading}
-                className="bg-green-900 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition w-full flex justify-center items-center gap-2 disabled:opacity-70"
+                className="bg-green-900 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition w-full flex justify-center items-center gap-2"
               >
-                {loading && (
-                  <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                )}
-
-                {loading ? "Submitting..." : "Submit Donation Details"}
+                Share Details on WhatsApp
               </button>
             </form>
           )}
