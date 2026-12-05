@@ -22,13 +22,13 @@ A **statically exported Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**
 
 | Layer | Technology | Version | Why It Was Chosen |
 |---|---|---|---|
-| **Framework** | Next.js (App Router, `output: "export"`) | `16.1.6` | File-based routing, React Server Components compiled at build time into pure static HTML/JS/CSS (`out/`) with zero runtime server cost. |
+| **Framework** | Next.js (App Router, `output: "export"`) | `^16.5.0` | File-based routing, React Server Components compiled at build time into pure static HTML/JS/CSS (`out/`) with zero runtime server cost. |
 | **Language** | TypeScript (`strict: true`) | `^5` | Compile-time type safety across product data (`Product`), form events, components, and typed `NextConfig`. |
 | **UI Library** | React + React DOM | `19.2.3` | Static HTML generation by default; `"use client"` opted in only for interactive controls (mobile nav drawer, carousels, contact/donation forms). |
 | **Styling** | Tailwind CSS v4 (`@tailwindcss/postcss`) | `^4` | Utility-first styling with reusable `@apply` helpers (`.btn-primary`, `.input`, `.card`) and custom `@keyframes` (`fadeIn`, `marquee`) in `app/globals.css`. |
 | **Icons** | `lucide-react` | `^0.563.0` | Crisp, tree-shakeable SVG icons across navbar, outlets, team carousel, impact cards, and WhatsApp CTAs. |
 | **Enquiry & Donation Flow** | Pre-filled WhatsApp Deep Links (`wa.me`) | — | Enables direct contact queries, product orders, volunteer inquiries, and donation confirmations without requiring a Node.js backend or SMTP server on static hosting. |
-| **Linting** | ESLint (`eslint-config-next`) | `^9` / `16.1.6` | Enforces Next.js Core Web Vitals, TypeScript rules, and React 19 hooks discipline (`react-hooks/set-state-in-effect`). |
+| **Linting** | ESLint (`eslint-config-next`) | `^9` / `^16.5.0` | Enforces Next.js Core Web Vitals, TypeScript rules, and React 19 hooks discipline (`react-hooks/set-state-in-effect`). |
 | **Hosting** | Render Static Site (`Publish directory: out`) | — | Serves pre-rendered HTML/CSS/JS globally with zero cold starts and zero server maintenance. |
 
 ---
@@ -194,7 +194,6 @@ Recent audit fixes verified with `eslint .`, `tsc --noEmit`, and `next build` (`
 ## Future Optimization Opportunities
 
 - **Image Compression & Cleanup:** Large PNG assets in `public/` (such as `herotest.png`, `about.png`, `main.png`) and unused Next.js template SVGs (`next.svg`, `vercel.svg`, `window.svg`) can be compressed to WebP or pruned to speed up static page loads.
-- **Remove Unused `nodemailer` Dependency:** `package.json` still includes `nodemailer` and `@types/nodemailer` from the earlier server-route attempt; removing them will shrink `npm install` time on Render.
 - **Optional Serverless Forms:** If automated email submissions without opening WhatsApp are desired later while staying on Render Static Site, forms can point directly to Formspree or Web3Forms.
 
 ---
