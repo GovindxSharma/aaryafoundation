@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Hero() {
   return (
     <section
@@ -6,8 +8,8 @@ export default function Hero() {
         backgroundImage: "url('/herotest.png')",
       }}
     >
-      {/* Blur Overlay */}
-      <div className="absolute inset-0 bg-black/25 backdrop"></div>
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/25"></div>
 
       {/* Content */}
       <div className="relative z-10 px-4 max-w-3xl mx-auto text-white animate-fadeIn">
@@ -22,19 +24,19 @@ export default function Hero() {
         </p>
 
         <div className="mt-8 flex flex-col md:flex-row justify-center gap-4">
-          <a
+          <Link
             href="/donation"
             className="bg-yellow-400 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition"
           >
             Donate Now
-          </a>
+          </Link>
 
-          <a
+          <Link
             href="/about"
             className="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-green-900 transition"
           >
             Know Our Story
-          </a>
+          </Link>
         </div>
       </div>
     </section>

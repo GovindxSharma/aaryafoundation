@@ -87,6 +87,8 @@ export default function TeamSection() {
       <div className="mt-14 relative overflow-hidden">
         {/* LEFT */}
         <button
+          type="button"
+          aria-label="Previous team member"
           onClick={prev}
           className="absolute left-2 md:left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md p-2 rounded-full hover:scale-110 transition"
         >
@@ -95,6 +97,8 @@ export default function TeamSection() {
 
         {/* RIGHT */}
         <button
+          type="button"
+          aria-label="Next team member"
           onClick={next}
           className="absolute right-2 md:right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-md p-2 rounded-full hover:scale-110 transition"
         >

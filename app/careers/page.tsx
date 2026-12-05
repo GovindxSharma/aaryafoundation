@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const CareerPage = () => {
   const openWhatsApp = () => {
-    window.open("https://wa.me/918618457301", "_blank");
+    window.open("https://wa.me/918618457301", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -30,6 +30,7 @@ const CareerPage = () => {
             </p>
 
             <button
+              type="button"
               onClick={openWhatsApp}
               className="mt-8 bg-green-900 hover:bg-green-800 text-white px-8 py-4 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105"
             >
@@ -121,6 +122,7 @@ const CareerPage = () => {
           </p>
 
           <button
+            type="button"
             onClick={openWhatsApp}
             className="mt-8 bg-green-900 hover:bg-green-800 text-white px-10 py-4 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105"
           >

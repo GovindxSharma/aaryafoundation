@@ -6,39 +6,45 @@ import { MessageCircle } from "lucide-react";
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setLoading(true);
+    setError(null);
 
-  setLoading(true);
+    const formData = new FormData(form);
 
-  const formData = new FormData(e.currentTarget);
+    const body = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      message: formData.get("message"),
+    };
 
-  const body = {
-    name: formData.get("name"),
-    email: formData.get("email"),
-    phone: formData.get("phone"),
-    message: formData.get("message"),
-  };
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
 
-  try {
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      body: JSON.stringify(body),
-    });
+      const data = await res.json();
 
-    const data = await res.json();
-
-    if (data.success) {
-      e.currentTarget.reset();
-      setSubmitted(true);
+      if (res.ok && data.success) {
+        form.reset();
+        setSubmitted(true);
+      } else {
+        setError(data.error || "Unable to send your message. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      setError("Network error while sending message. Please try again.");
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    console.error(err);
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
     <section className="py-16 bg-gray-50">
@@ -143,6 +149,12 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                   required
                 ></textarea>
 
+                {error && (
+                  <p className="text-sm text-red-600 font-medium" role="alert">
+                    {error}
+                  </p>
+                )}
+
                 <button
                   type="submit"
                   disabled={loading}
@@ -165,6 +177,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 
           <div className="w-full h-[350px]">
             <iframe
+              title="Aarya Foundation Location Map"
               src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3791.8101664276724!2d73.9254341751822!3d18.12655558289223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTjCsDA3JzM1LjYiTiA3M8KwNTUnNDAuOCJF!5e0!3m2!1sen!2sin!4v1773824525432!5m2!1sen!2sin"
               className="w-full h-full rounded"
               style={{ border: 0 }}

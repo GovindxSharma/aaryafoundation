@@ -12,48 +12,45 @@ import {
   ShoppingBag,
   HeartHandshake,
   Phone,
+  Briefcase,
 } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close menu when route changes
   useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   const navLinks = [
     { name: "Home", path: "/", icon: <Home size={20} /> },
     { name: "About", path: "/about", icon: <Info size={20} /> },
     { name: "Products", path: "/products", icon: <ShoppingBag size={20} /> },
     { name: "Contact", path: "/contact", icon: <Phone size={20} /> },
-    { name: "Careers", path: "/careers", icon: <Info size={20} /> },
+    { name: "Careers", path: "/careers", icon: <Briefcase size={20} /> },
   ];
 
   return (
     <nav className="bg-green-900 text-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4">
-      <div className="flex justify-between items-center h-20 md:h-24">
-          
+        <div className="flex justify-between items-center h-20 md:h-24">
           {/* LOGO */}
           <Link href="/" className="flex items-center">
-  <Image
-    src="/main.png"
-    alt="Aarya Foundation Logo"
-    width={140}
-    height={140}
-    priority
-    className="
-      w-16 h-16 md:w-20 md:h-20
-      object-contain
-      invert brightness-0
-      drop-shadow-lg
-
-    "
-  />
-</Link>
-
+            <Image
+              src="/main.png"
+              alt="Aarya Foundation Logo"
+              width={140}
+              height={140}
+              priority
+              className="w-16 h-16 md:w-20 md:h-20 object-contain invert brightness-0 drop-shadow-lg"
+            />
+          </Link>
 
           {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center space-x-6">
@@ -62,9 +59,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.path}
                 className={`hover:text-yellow-400 transition ${
-                  pathname === link.path
-                    ? "text-yellow-300 font-semibold"
-                    : ""
+                  pathname === link.path ? "text-yellow-300 font-semibold" : ""
                 }`}
               >
                 {link.name}
@@ -81,6 +76,9 @@ export default function Navbar() {
 
           {/* MOBILE MENU BUTTON */}
           <button
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={isOpen}
             className="md:hidden focus:outline-none"
             onClick={() => setIsOpen(true)}
           >
@@ -91,29 +89,23 @@ export default function Navbar() {
 
       {/* MOBILE APP STYLE DRAWER */}
       <div
-        className={`
-          fixed inset-0 z-50 md:hidden transition-all duration-300
-          ${isOpen ? "visible" : "invisible"}
-        `}
+        className={`fixed inset-0 z-50 md:hidden transition-all duration-300 ${
+          isOpen ? "visible" : "invisible"
+        }`}
       >
         {/* BACKDROP */}
         <div
           onClick={() => setIsOpen(false)}
-          className={`
-            absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm
-            transition-opacity duration-300
-            ${isOpen ? "opacity-100" : "opacity-0"}
-          `}
-        ></div>
+          className={`absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity duration-300 ${
+            isOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
         {/* DRAWER PANEL */}
         <div
-          className={`
-            absolute top-0 left-0 h-full w-[80%] max-w-[320px]
-            bg-white text-gray-900 shadow-xl p-6
-            transform transition-transform duration-300
-            ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          `}
+          className={`absolute top-0 left-0 h-full w-[80%] max-w-[320px] bg-white text-gray-900 shadow-xl p-6 transform transition-transform duration-300 ${
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
         >
           {/* HEADER */}
           <div className="flex justify-between items-center mb-8">
@@ -131,6 +123,8 @@ export default function Navbar() {
             </div>
 
             <button
+              type="button"
+              aria-label="Close navigation menu"
               onClick={() => setIsOpen(false)}
               className="p-2 rounded-full bg-green-100 text-green-900"
             >
@@ -144,15 +138,12 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.path}
-                className={`
-                  flex items-center gap-3 px-4 py-3 rounded-lg
-                  transition-all
-                  ${
-                    pathname === link.path
-                      ? "bg-green-900 text-white shadow"
-                      : "hover:bg-green-50"
-                  }
-                `}
+                onClick={() => setIsOpen(false)}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                  pathname === link.path
+                    ? "bg-green-900 text-white shadow"
+                    : "hover:bg-green-50"
+                }`}
               >
                 <span>{link.icon}</span>
                 <span className="font-medium">{link.name}</span>
@@ -164,6 +155,7 @@ export default function Navbar() {
           <div className="mt-10">
             <Link
               href="/donation"
+              onClick={() => setIsOpen(false)}
               className="flex items-center justify-center gap-2 bg-green-900 text-white py-3 rounded-lg font-semibold shadow-lg hover:bg-green-800 transition"
             >
               <HeartHandshake size={20} />

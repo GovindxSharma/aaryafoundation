@@ -153,24 +153,26 @@ export default function About() {
           {stories.map((story, index) => (
             <div
               key={story.name}
-              className={`grid md:grid-cols-2 gap-10 items-center ${
-                index % 2 === 1 ? "md:flex-row-reverse" : ""
-              }`}
+              className="grid md:grid-cols-2 gap-10 items-center"
             >
-             <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-gray-100">
-  <Image
-    src={story.image}
-    alt={story.name}
-    fill
-    sizes="(max-width: 640px) 100vw,
-           (max-width: 1024px) 50vw,
-           33vw"
-    className="object-contain"
-    quality={90}
-  />
-</div>
+              <div
+                className={`relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-gray-100 ${
+                  index % 2 === 1 ? "md:order-2" : ""
+                }`}
+              >
+                <Image
+                  src={story.image}
+                  alt={story.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw,
+                         (max-width: 1024px) 50vw,
+                         33vw"
+                  className="object-contain"
+                  quality={90}
+                />
+              </div>
 
-              <div>
+              <div className={index % 2 === 1 ? "md:order-1" : ""}>
                 <h3 className="text-2xl md:text-3xl font-bold">
                   {story.name}
                 </h3>

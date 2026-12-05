@@ -146,6 +146,8 @@ export default function TestimonialImpact() {
                 {testimonials.map((_, i) => (
                   <button
                     key={i}
+                    type="button"
+                    aria-label={`View testimonial ${i + 1}`}
                     onClick={() => setCurrent(i)}
                     className={`h-2 w-2 rounded-full transition-all ${
                       current === i

@@ -6,35 +6,52 @@ import { useState } from "react";
 export default function Donation() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [amount, setAmount] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
-const [file, setFile] = useState<File | null>(null);
+  const [file, setFile] = useState<File | null>(null);
 
   const amounts = [101, 251, 501, 1001, 2100];
 
-const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
 
-  setLoading(true);
-
-  const formData = new FormData(e.currentTarget);
-
-  try {
-    const res = await fetch("/api/donation", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = await res.json();
-
-    if (data.success) {
-      setSubmitted(true);
+    if (!file) {
+      setError("Please upload your payment screenshot before submitting.");
+      return;
     }
-  } catch (err) {
-    console.error(err);
-  } finally {
-    setLoading(false);
-  }
-};
+
+    const form = e.currentTarget;
+    setLoading(true);
+
+    const formData = new FormData(form);
+    formData.set("screenshot", file);
+
+    try {
+      const res = await fetch("/api/donation", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        form.reset();
+        setAmount("");
+        setFile(null);
+        setFileName(null);
+        setSubmitted(true);
+      } else {
+        setError(data.error || "Unable to submit donation details. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      setError("Network error while submitting details. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section className="py-16 bg-gray-50">
@@ -60,7 +77,13 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
             {amounts.map((amt) => (
               <button
                 key={amt}
-                className="border border-green-900 text-green-900 px-6 py-2 rounded-lg hover:bg-green-900 hover:text-white transition"
+                type="button"
+                onClick={() => setAmount(String(amt))}
+                className={`border border-green-900 px-6 py-2 rounded-lg transition ${
+                  amount === String(amt)
+                    ? "bg-green-900 text-white"
+                    : "text-green-900 hover:bg-green-900 hover:text-white"
+                }`}
               >
                 ₹{amt}
               </button>
@@ -186,6 +209,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
             <a
               href="https://wa.me/918618457301?text=Namaste%20I%20need%20assistance%20with%20making%20a%20donation.%20Please%20help."
               target="_blank"
+              rel="noopener noreferrer"
               className="inline-block text-green-900 font-semibold hover:underline"
             >
               Need help donating? Chat with us on WhatsApp
@@ -244,6 +268,9 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                   placeholder="Donation Amount"
                   className="border p-3 w-full rounded"
                   type="number"
+                  min={1}
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
                   required
                 />
               </div>
@@ -274,12 +301,12 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                       name="screenshot"
                       accept="image/*"
                       className="hidden"
-                      required
                       onChange={(e) => {
                         const selectedFile = e.target.files?.[0];
                         if (selectedFile) {
                           setFile(selectedFile);
                           setFileName(selectedFile.name);
+                          setError(null);
                         }
                       }}
                     />
@@ -303,6 +330,12 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                   </div>
                 )}
               </div>
+
+              {error && (
+                <p className="text-sm text-red-600 font-medium" role="alert">
+                  {error}
+                </p>
+              )}
 
               <button
                 type="submit"

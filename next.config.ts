@@ -1,9 +1,9 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: "export",
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   images: {
-    unoptimized: true, // important if using next/image
+    unoptimized: true,
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;
