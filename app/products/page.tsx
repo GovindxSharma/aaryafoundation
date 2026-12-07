@@ -20,7 +20,7 @@ export default function Products() {
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:[&>*:only-child]:col-start-2">
           {products.map((p: Product) => (
             <div
               key={p.id}

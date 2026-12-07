@@ -22,7 +22,7 @@ export default function ProductPreview() {
         </div>
 
         {/* Products */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:[&>*:only-child]:col-start-2 mt-12">
           {previewProducts.map((p: Product) => (
             <div
               key={p.id}

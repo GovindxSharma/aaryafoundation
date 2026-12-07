@@ -70,38 +70,6 @@ export default function About() {
         </>
       ),
     },
-    {
-      name: "Gaupalak Niraj Kantilal Purohit",
-      title: "The Strategist Building an Atmanirbhar Future",
-      image: "/neeraj.png", // change if needed
-      content: (
-        <>
-          <p>
-            Behind every mission that survives long-term, there is structure.
-            Niraj Kantilal Purohit brings that strength to Aarya Foundation with 20+
-            years of marketing and business experience and 5+ years dedicated
-            to cow-based initiatives.
-          </p>
-
-          <p>
-            As  Co-Founder of Aatmaya Farms, he works across Maharashtra and parts
-            of Gujarat, Bihar, Uttar Pradesh and Madhya Pradesh helping Gaushalas transform from donation-dependent
-            shelters into structured rural enterprises.
-          </p>
-
-          <p>
-            His strategy focuses on high-quality cow products, transparent
-            systems, and reliable income streams — ensuring Gau Seva stands on
-            strong economics, not just emotion.
-          </p>
-
-          <p className="font-semibold text-green-900">
-            His vision: Gaushalas as centers of rural entrepreneurship and
-            Atmanirbhar growth.
-          </p>
-        </>
-      ),
-    },
   ];
 
   return (
@@ -143,7 +111,7 @@ export default function About() {
             The People Behind the Seva
           </h2>
           <p className="mt-4 text-gray-600 text-lg max-w-3xl mx-auto">
-            Three journeys. One mission. A lifelong commitment to Gau Seva and
+            Two journeys. One mission. A lifelong commitment to Gau Seva and
             Atmanirbhar sustainability.
           </p>
         </div>

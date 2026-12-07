@@ -2,12 +2,6 @@ import { MapPin } from "lucide-react";
 
 const outlets = [
   {
-    city: "Mulund, Mumbai",
-    state: "Maharashtra",
-    address:
-      "Mulund West, Mumbai, Maharashtra 400080 Phone No.:- +91 9920043133",
-  },
-  {
     city: "Shirwal",
     state: "Maharashtra",
     address:

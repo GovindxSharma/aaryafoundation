@@ -11,11 +11,6 @@ const team = [
     image: "/lalit.jpeg",
   },
   {
-    name: "Yogesh Hiralal Bhutada",
-    role: "Co-founder Atmaya Foundation",
-    image: "/adv1.png",
-  },
-  {
     name: "Deepali Salunkhe",
     role: "Community Outreach Support",
     image: "/diplai.jpeg",
