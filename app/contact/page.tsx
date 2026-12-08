@@ -32,7 +32,7 @@ export default function Contact() {
       `Message: ${message}`,
     ].join("\n");
 
-    const url = `https://wa.me/918618457301?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/919607669896?text=${encodeURIComponent(text)}`;
     setWhatsappUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
     form.reset();
@@ -68,7 +68,7 @@ export default function Contact() {
 
             <div>
               <h3 className="font-semibold">Phone</h3>
-              <p className="text-gray-700">+91 8618457301</p>
+              <p className="text-gray-700">+91 9607669896</p>
             </div>
 
             <div>
@@ -80,7 +80,7 @@ export default function Contact() {
               <h3 className="font-semibold">Connect Instantly</h3>
 
               <a
-                href="https://wa.me/918618457301"
+                href="https://wa.me/9607669896"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 flex items-center justify-center gap-3 bg-green-500 text-white px-5 py-3 rounded-lg font-semibold shadow-md hover:bg-green-600 hover:scale-105 transition transform animate-pulse"
