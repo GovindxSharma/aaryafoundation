@@ -48,7 +48,7 @@ export default function Products() {
                 </p>
 
                 <a
-                  href={`https://wa.me/918618457301?text=${encodeURIComponent(
+                  href={`https://wa.me/919607669896?text=${encodeURIComponent(
                     `Namaste, I want to enquire about ${p.name}. Please share details.`,
                   )}`}
                   target="_blank"
