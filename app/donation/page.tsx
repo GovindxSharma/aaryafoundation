@@ -101,17 +101,8 @@ export default function Donation() {
 
         {/* 🐄 GAU GULLAK SECTION */}
         <div className="mt-12 bg-white p-8 rounded-lg shadow">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            {/* LEFT — IMAGE */}
-            <div className="w-full">
-              <Image
-                src="/Gaugullak.jpeg" // your image
-                alt="Gau Gullak"
-                width={500}
-                height={400}
-                className="rounded-lg w-full object-cover"
-              />
-            </div>
+          <div className="max-w-3xl mx-auto">
+            
 
             {/* RIGHT — CONTENT */}
             <div>
