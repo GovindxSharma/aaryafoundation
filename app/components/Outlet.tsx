@@ -5,7 +5,7 @@ const outlets = [
     city: "Shirwal",
     state: "Maharashtra",
     address:
-      "Arya Foundation, Arya Gaushala, Atmaya Farm, Gaushala Product Center, Opposite State Bank, Shirwal, Taluka Khandala, District Satara, Maharashtra 412801 Phone No.:- 8618457301",
+      "Arya Foundation, Arya Gaushala, Atmaya Farm, Gaushala Product Center, Opposite State Bank, Shirwal, Taluka Khandala, District Satara, Maharashtra 412801 Phone No.:- 9607669896",
   },
 ];
 
