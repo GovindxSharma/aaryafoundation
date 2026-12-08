@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const CareerPage = () => {
   const openWhatsApp = () => {
-    window.open("https://wa.me/918618457301", "_blank", "noopener,noreferrer");
+    window.open("https://wa.me/919607669896", "_blank", "noopener,noreferrer");
   };
 
   return (
