@@ -92,7 +92,7 @@ flowchart TD
     Home --> ProductPreview["ProductPreview (slices top 3)"]
     ProductPreview --> Data
 
-    Products -->|"Pre-filled product enquiry"| WA["WhatsApp (+91 8618457301)"]
+    Products -->|"Pre-filled product enquiry"| WA["WhatsApp (+91 9607669896)"]
     Careers -->|"Volunteer onboarding"| WA
     Contact -->|"Formatted query message"| WA
     Donation -->|"Formatted donation + screenshot reminder"| WA
@@ -105,7 +105,7 @@ sequenceDiagram
     participant User
     participant ContactUI as /contact (Client)
     participant DonationUI as /donation (Client)
-    participant WhatsApp as WhatsApp (wa.me/918618457301)
+    participant WhatsApp as WhatsApp (wa.me/919607669896)
 
     User->>ContactUI: Fill name, email, phone, message & submit
     ContactUI->>WhatsApp: Open pre-filled WhatsApp enquiry (window.open + fallback button)
@@ -145,7 +145,7 @@ sequenceDiagram
 3. **Single Source of Truth for Product Data (`app/data/products.ts`):**
    - Both `ProductPreview` (home page) and `/products` read from one typed array, preventing data drift between preview cards and the full catalog.
 4. **WhatsApp Deep-Linking + Direct UPI/Bank Over Payment Gateways & Backend SMTP:**
-   - Instead of maintaining a Node.js backend or paying payment gateway fees, donations use zero-fee direct UPI QR / NEFT, and product enquiries, volunteer signups, and contact forms route directly to the team's WhatsApp (`wa.me/918618457301?text=...`).
+   - Instead of maintaining a Node.js backend or paying payment gateway fees, donations use zero-fee direct UPI QR / NEFT, and product enquiries, volunteer signups, and contact forms route directly to the team's WhatsApp (`wa.me/919607669896?text=...`).
 5. **CSS-Driven Infinite Marquee (`PartnerBrands.tsx`):**
    - Uses GPU-friendly CSS `@keyframes marquee` on a `3x` duplicated strip instead of `setInterval` DOM updates.
 
