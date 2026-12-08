@@ -46,7 +46,7 @@ export default function Donation() {
       `Payment Screenshot: ${file.name} (attaching image in chat)`,
     ].join("\n");
 
-    const url = `https://wa.me/918618457301?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/919607669896?text=${encodeURIComponent(text)}`;
     setWhatsappUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
 
@@ -144,7 +144,7 @@ export default function Donation() {
           {/* CTA */}
           <div className="mt-8 text-center">
             <a
-              href="https://wa.me/918618457301?text=Namaste%20I%20would%20like%20to%20request%20a%20Gau%20Gullak.%20Please%20share%20the%20details."
+              href="https://wa.me/919607669896?text=Namaste%20I%20would%20like%20to%20request%20a%20Gau%20Gullak.%20Please%20share%20the%20details."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-green-900 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition font-semibold"
@@ -211,7 +211,7 @@ export default function Donation() {
           {/* HELP LINK */}
           <div className="mt-6 text-center">
             <a
-              href="https://wa.me/918618457301?text=Namaste%20I%20need%20assistance%20with%20making%20a%20donation.%20Please%20help."
+              href="https://wa.me/919607669896?text=Namaste%20I%20need%20assistance%20with%20making%20a%20donation.%20Please%20help."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block text-green-900 font-semibold hover:underline"
