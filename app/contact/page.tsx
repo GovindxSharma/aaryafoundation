@@ -80,7 +80,7 @@ export default function Contact() {
               <h3 className="font-semibold">Connect Instantly</h3>
 
               <a
-                href="https://wa.me/9607669896"
+                href="https://wa.me/919607669896"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 flex items-center justify-center gap-3 bg-green-500 text-white px-5 py-3 rounded-lg font-semibold shadow-md hover:bg-green-600 hover:scale-105 transition transform animate-pulse"
